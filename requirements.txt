@@ -1,0 +1,24 @@
+# Core API
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+SQLAlchemy==2.1.9
+pydantic==2.14.4
+pydantic-settings==2.16.3
+psycopg[binary]==3.3.9
+python-dotenv==1.2.4
+numpy==2.5.5
+
+# RAG: local embeddings + vector store
+# sentence-transformers is a heavy dependency (it pulls PyTorch, ~2 GB installed).
+# It is imported lazily: without it the app still runs, using the hash embedder
+# fallback (see app/rag/embeddings.py). In Docker it installs from this file.
+sentence-transformers==6.3.0
+chromadb==1.5.9
+
+# Optional: enables LLM answers in POST /ask (without a key, answers are
+# extractive). Only imported when OPENAI_API_KEY is set.
+openai==3.61.0
+
+# Tests
+pytest==9.2.0
+httpx==0.29.0

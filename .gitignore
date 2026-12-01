@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Environment / secrets
+.env
+
+# Local data (created at runtime)
+ucb.db
+*.db
+chroma_db/
+test_ucb.db
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
